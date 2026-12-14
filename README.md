@@ -1,12 +1,10 @@
 # fy-ui
 
-飞扬工业风（Feiyang industrial）UI 设计语言 skill —— 给 AI 编码助手用的一套界面规则、token 和组件写法，覆盖 **Flutter**（云上飞扬 App）与 **Web**（飞扬统一身份认证 / 账号中心）。
+飞扬工业风UI 设计语言 skill —— 给 AI 编码助手用的一套界面规则、token 和组件写法，覆盖 **Flutter**（云上飞扬 App）与 **Web**（飞扬统一身份认证 / 账号中心）。
 
-骨架受 [endfield-ui-skill](https://github.com/hhikr/endfield-ui-skill) 启发，但强调色、切角、底纹、状态色四件已经迭代成飞扬自己的做法；差异和理由写在 [`references/origins.md`](references/origins.md)。
+## 简单来说：
 
-## 一句话
-
-纸白或近黑的底上压 40px 方格，红只用来指出「这里可以点」，所有可点的块缺两个对角，标题上面永远有一行拉宽的英文，所有数字都是真的。
+纸白或近黑的底上压 40px 方格，红只用来指出“这里可以点”，所有可点的块缺两个对角，标题上面永远有一行拉宽的英文
 
 ## 结构
 
@@ -37,7 +35,7 @@ git clone https://github.com/gkxqh/fy-ui.git ~/.claude/skills/fy-ui    # Claude 
 git clone https://github.com/gkxqh/fy-ui.git ~/.agents/skills/fy-ui    # OpenAI Codex
 ```
 
-装好后重启 agent。直接说「按 fy 风格做这个页面」「云上飞扬风格」，或点名 `fy-ui` 即可触发。
+装好后重启 agent。直接说“按 fy 风格做这个页面”“云上飞扬风格”，或点名 `fy-ui` 即可触发。
 
 不支持 skills 的工具（只读 `AGENTS.md` / `.cursorrules` 的）：把仓库放进项目，在规则文件里加一行 ——
 
@@ -50,7 +48,7 @@ git clone https://github.com/gkxqh/fy-ui.git ~/.agents/skills/fy-ui    # OpenAI 
 | Flutter（App） | `foc_app` 的 `lib/fy/` |
 | Web（IdP、账号中心、门户） | `assets/fy-ui.css` |
 
-原生 iOS / Android、小程序、React Native 不在本仓库范围内；需要时按 `assets/tokens.json` 的 token 自行落地。
+原生 iOS / Android、小程序、React Native 暂不在本仓库范围内；需要时按 `assets/tokens.json` 的 token 自行落地。
 
 ## 相关仓库
 
@@ -60,6 +58,4 @@ git clone https://github.com/gkxqh/fy-ui.git ~/.agents/skills/fy-ui    # OpenAI 
 
 ## 说明
 
-仓库内文字与代码为四川大学飞扬俱乐部自用，未附带开源许可证。风格受《明日方舟：终末地》界面结构习惯启发，不包含任何游戏素材。
-
-Powered By [四川大学飞扬俱乐部研发部](https://lab.feiyang.ac.cn/)
+仓库内文字与代码为飞扬俱乐部自用，未附带开源许可证
