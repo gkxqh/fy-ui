@@ -1,6 +1,6 @@
 # 部件：写法、语义、禁忌
 
-Flutter 端组件都在 `lib/fy/`（`import 'package:foc_app/fy/fy.dart';` 一把导出）；Web 端类名在 `assets/fy-ui.css`。**先用现成的，不要重写**。缺的按本页末尾「推新部件」的规则补。
+Flutter 端组件都在 `foc_app/lib/fy/`（`import 'package:foc_app/fy/fy.dart';` 一把导出）；Web 端类名在 `assets/fy-ui.css`。**先用现成的，不要重写**。缺的按本页末尾「推新部件」的规则补。
 
 ## 导航与框架
 
@@ -31,19 +31,19 @@ FyTopBar(en: 'WORKBENCH', title: '工作台', size: 24)
 
 ### `FyButton` / `.ef-btn`
 
-| 种类 | 静止 | 按下 / 悬停 | 用在哪 |
+| 种类 | 静止 | 按下 / 悬停（Flutter） | 用在哪 |
 | --- | --- | --- | --- |
 | `primary` | 红底 `onAccent` 字 | 墨色从左擦入，被盖住那半的文字反色 | 一屏唯一的主要操作 |
-| `ghost` | 透明 + 1px 细线框 | 墨 8% 底 + 文字转墨 | 次要操作、面板里的「全部 / 进入」 |
+| `ghost` | 透明 + 1px 细线框 | 墨 10% 底 + 文字转墨 | 次要操作、面板里的「全部 / 进入」 |
 | `danger` | `dangerFill` 底 + 红字红框 | 红底 `onAccent` 字 | 删除、退出、强制关闭 |
 
 - 高度 44（`large` 54，给登录页主按钮）；左右内边距 22（large 26）；字号 14（large 16），宽拉丁 600、`.08em`。
 - 切角用 `FyCutBorder.click()`：右上 + 左下各 9。描边画在裁切边上、宽度取 2，裁掉外侧一半后视觉是 1px 内描边。
 - 按下 100ms、松开/悬停 280ms，曲线 `mech`。**没有涟漪**（`NoSplash`）。
 - `busy` 时铺 30% 斜线纹并停止响应，不转圈；禁用时整体 40% 不透明度。
-- 一组按钮里只允许一个 `primary`。`FyIconButton` 是 44×44 的图标位，按下底变墨 8%，无外框。
+- 一组按钮里只允许一个 `primary`。`FyIconButton` 是 44×44 的图标位，按下底变墨 10%，无外框。
 
-Web 的 `.ef-btn` 行为略有不同（指针设备）：hover 变亮红 `#ff6a58`，active 墨底反白，`ghost`/`danger` 用内阴影模拟 1px 框。触屏上不要依赖 hover。
+Web 的 `.ef-btn` 采用轻量 CSS 实现（指针设备）：hover 转为墨 10%（`ghost`）或亮化反馈，active `primary` 切为墨底反色，`ghost`/`danger` 用 `inset box-shadow` 模拟 1px 框（配合 `clip-path` 切角）。触屏上不要依赖 hover。
 
 ### 筛选片 `FyChip`
 
@@ -53,7 +53,7 @@ Web 的 `.ef-btn` 行为略有不同（指针设备）：hover 变亮红 `#ff6a5
 
 ### 面板 `FyPanel` / `.card`
 
-`panel` 底 + 四周 1px 细线。`accentEdge`：左缘 3px 红边，表示「当前这块」（工作台的主面板、对话框、提示条都用这条边）。`cut`：左上 22 大切角，给大块用（切角是「块」的语言，按钮的小切角是「点」的）。
+`panel` 底 + 四周 1px 细线。`accentEdge`：左缘 3px 红边，表示「当前这块」（工作台的主面板、对话框、提示条都用这条边）。`cut`：左上 22 大切角，给大块用（切角是「块」的语言，按钮的小切角是「点」的）。启用 `cut` 时，内部左上角留白必须 ≥ 22px（避免标题或内容压进切角）。
 
 ### 分区 `FySection` / `.ef-sec`
 
@@ -72,7 +72,7 @@ Web 的 `.ef-btn` 行为略有不同（指针设备）：hover 变亮红 `#ff6a5
 
 ### 标签 `FyTag` / `.ef-tag`
 
-等宽 11 号，上下 2、左右 10。三种形态：`FyTone.accent` 实心红；`neutral` 用 `panel2` 底（因为它常落在面板里，用页面底色会看不见）；其余语义色是**细线框 + 同色字**。工单状态、活动状态、角色都走它。
+等宽 11 号，上下 2、左右 10。三种形态：`FyTone.accent`（`.ef-tag.accent`）实心红；`neutral` 用 `panel2` 底（因为它常落在面板里，用页面底色会看不见）；其余语义色（`.info` / `.work` / `.warn` / `.ok` / `.danger`）是**细线框 + 同色字**。工单状态、活动状态、角色都走它。
 
 ### 大数字 `FyStat` / `.ef-stat`
 
@@ -89,11 +89,10 @@ Web 的 `.ef-btn` 行为略有不同（指针设备）：hover 变亮红 `#ff6a5
 
 ### 输入 `FyField` / `FyFieldBox` / `.ef-input`
 
-外壳最小高 46，直角细框。**聚焦时线框消失，只留底部 2px 红线**（替换而不是叠加，避免双层框）。label 在上（13，`dim`），helper 在下（12，`dim`），有 `error` 时用错误色替换 helper。
+外壳最小高 46（Web 为 44），直角细框。**聚焦时四周线框消失，只留底部 2px 红线**（替换而不是叠加，避免双层框）。label 在上（13，`dim`），helper 在下（12，`dim`），有 `error` 时用错误色替换 helper。
 
 - 占位符用 `dim`；字号 15。
 - `FySelect` 是同一外壳 + 下拉；`FySearchField` 左侧放大镜、有内容时右侧清空。
-- Web 的 `.ef-input` 是 44 高、直角、聚焦换成红边（简单版），需要「只留底线」时自写一行 `:focus`。
 
 ### 开关 `FySwitch` / `.switch-row input`
 
@@ -146,7 +145,7 @@ Web 的 `.ef-btn` 行为略有不同（指针设备）：hover 变亮红 `#ff6a5
 - `FyHatch`：45° 斜线（1.5px 线，默认 22% 墨）。用于空态、处理中、面板顶带、骨架。
 - `FyCutBorder`：四角可各自指定切角，`FyCutBorder.click()` = 右上 + 左下。切角不超过短边一半。
 - `FyFractionClipper`：按比例裁切，擦入类动效都用它。
-- 主题揭幕 `fyRevealTheme(context, center, change)`：截旧界面 → 从点击处扩一个圆揭开新主题，460ms `easeOutCubic`。Web 端用 View Transitions + `circle()` 扩展（`.ef-theming`）。Web 上不做截图版本。
+- 主题揭幕 `fyRevealTheme(context, center, change)`：原生 Flutter 截旧界面 → 从点击处扩一个圆揭开新主题，460ms `easeOutCubic`（Flutter Web 因 `toImage` 不可靠直接切换）；纯 Web 端（`fy_auth`）使用 `document.startViewTransition` + `::view-transition-new(root)` 圆形裁切扩散（`240–600ms`，`mech`）。
 
 ## 徽章与身份
 
@@ -160,7 +159,7 @@ Web 的 `.ef-btn` 行为略有不同（指针设备）：hover 变亮红 `#ff6a5
 1. 形状：可点 → 对角切 9（大块左上 22）；展示 → 直角。
 2. 颜色：底色只从 `paper/panel/panel2`；线只从 `rule`；文字只从 `ink/ink2/dim/gray`；强调只做填充。
 3. 文字：有标题就有眉标；有数字就等宽。
-4. 动效：出现 `snap` + 60ms 错开，退出 `mech`，不弹跳。
+4. 动效：出现 `snap` + 60ms 错开（最多 4 项延迟），退出 `mech`，不弹跳。
 5. 触控区 ≥ 44，语义标注（`Semantics(button/selected/toggled)`）齐全。
 
 写完后先问一句：这个新部件会不会让人误以为「有切角但不可点」或「红了但不是操作」？会就改。
